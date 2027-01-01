@@ -1,1 +1,19 @@
-pomoč
+param storageAccountName string = '<StorageAccountName>'
+param settingName string = '<SettingName>'
+param storageSyncName string = '<StorageSyncName>'
+param destinationWorkspaceSubscriptionId string = '<DestinationWorkspaceSubscriptionId>'
+param destinationWorkspaceResourceGroupName string = '<DestinationWorkspaceResourceGroupName>'
+param destinationWorkspaceName string = '<DestinationWorkspaceName>'
+
+module nested './module.bicep' = {
+  name: 'nested'
+  params: {
+    endpoints: reference(resourceId('Microsoft.Storage/storageAccounts', storageAccountName), '<StorageEndpointReadApiVersion>', 'Full').properties.primaryEndpoints
+    settingName: settingName
+    storageAccountName: storageAccountName
+    storageSyncName: storageSyncName
+    destinationWorkspaceSubscriptionId: destinationWorkspaceSubscriptionId
+    destinationWorkspaceResourceGroupName: destinationWorkspaceResourceGroupName
+    destinationWorkspaceName: destinationWorkspaceName
+  }
+}
